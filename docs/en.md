@@ -1,21 +1,17 @@
 # TimeTree
 
-Calendrier partagé familial très utilisé
+Shows your TimeTree shared family calendars (read-only) in the Gladys calendar view, and makes them available to scenes and the assistant.
 
 ## Installation
 
 1. In Gladys, open **Integrations**, then the external integrations store.
 2. Search for **TimeTree** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+3. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+In the **My calendars** block of the integration page, each user enters the e-mail and password of their TimeTree account and clicks **Enable** (enabling is the consent). Use the e-mail sign-in of TimeTree: accounts created with Google, Apple or LINE need a password set in TimeTree first. The global **Sync interval** setting defaults to 15 minutes (5 minutes minimum). Then choose which calendars to sync and which to share with the household.
 
-## Usage
+## Limits
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
-
-## Help
-
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-timetree/issues).
+TimeTree has no public API anymore: the integration uses the web app's private endpoints, which can change without notice. Sync is one-way (TimeTree to Gladys); events from last month to 12 months ahead are synced. Recurring events appear as their first occurrence only. The service is cloud-only, available worldwide. No scene triggers, scene actions or widgets: Gladys offers none for calendar integrations.
