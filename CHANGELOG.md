@@ -16,6 +16,10 @@ the notes of the version's GitHub Release.
 - Per-user TimeTree e-mail and password (`account_schema`) and a global sync interval setting.
 - Descriptions and texts in English, French, German and Spanish; documentation and cover image.
 
+### Fixed
+
+- Minimum Gladys version raised to `>=5.2.0`, required by the store for `type: "calendar"` and `account_schema`.
+
 ### Removed
 
 - The template's demo devices, weather driver, scene triggers/actions and widget (not available for calendar integrations).
