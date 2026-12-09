@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#2ecc87"/>
+  <rect x="0" y="340" width="800" height="194" fill="#27b076"/>
+  <g transform="translate(400 190)">
+    <rect x="-110" y="-90" width="220" height="190" rx="22" fill="#ffffff"/>
+    <rect x="-110" y="-90" width="220" height="48" rx="22" fill="#1f8f5f"/>
+    <rect x="-110" y="-60" width="220" height="18" fill="#1f8f5f"/>
+    <rect x="-70" y="-110" width="14" height="40" rx="7" fill="#ffffff"/>
+    <rect x="56" y="-110" width="14" height="40" rx="7" fill="#ffffff"/>
+    <path d="M0 80 V10" stroke="#8a5a2b" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="0" cy="-10" r="42" fill="#2ecc87"/>
+    <circle cx="-30" cy="10" r="26" fill="#27b076"/>
+    <circle cx="30" cy="10" r="26" fill="#27b076"/>
+  </g>
+  <text x="400" y="440" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff">TimeTree</text>
+  <text x="400" y="490" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" fill="#e9fff4">Gladys Assistant</text>
+</svg>
