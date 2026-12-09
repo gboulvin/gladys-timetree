@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - First version of the TimeTree integration, created from the Gladys JavaScript template: a calendar provider that syncs each enabled user's TimeTree calendars and events (read-only, cloud, last month to 12 months ahead) into Gladys.
@@ -28,4 +30,5 @@ the notes of the version's GitHub Release.
 
 - The SDK was already at its latest release (0.16.1) at the time of writing.
 
-[Unreleased]: https://github.com/gboulvin/gladys-timetree/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-timetree/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-timetree/releases/tag/v1.1.0
