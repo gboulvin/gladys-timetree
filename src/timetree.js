@@ -11,6 +11,9 @@ import { randomUUID } from 'node:crypto';
 
 const BASE_URL = 'https://timetreeapp.com/api/v1';
 const CLIENT_HEADER = 'web/2.1.0/en';
+// `fetch` alone waits up to 5 minutes for a silent server: give every request
+// a deadline.
+const REQUEST_TIMEOUT_MS = 15_000;
 
 export class TimeTreeError extends Error {
   constructor(message, status) {
@@ -47,6 +50,7 @@ export class TimeTreeClient {
       method: 'PUT',
       headers: this.headers(),
       body: JSON.stringify({ uid: this.email, password: this.password, uuid: this.uuid }),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
       throw new TimeTreeError(`TimeTree sign-in failed (HTTP ${response.status})`, response.status);
@@ -64,12 +68,18 @@ export class TimeTreeClient {
     if (!this.session) {
       await this.signIn();
     }
-    let response = await this.fetch(`${BASE_URL}${path}`, { headers: this.headers() });
+    let response = await this.fetch(`${BASE_URL}${path}`, {
+      headers: this.headers(),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
     if (response.status === 401) {
       // Expired session: sign in again once.
       this.session = null;
       await this.signIn();
-      response = await this.fetch(`${BASE_URL}${path}`, { headers: this.headers() });
+      response = await this.fetch(`${BASE_URL}${path}`, {
+        headers: this.headers(),
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
     }
     if (!response.ok) {
       throw new TimeTreeError(`TimeTree request failed (HTTP ${response.status})`, response.status);

@@ -42,14 +42,20 @@ export function createService(
     stopUser(account.user.selector);
     const ok = await safeSync(account);
     const timer = setTimer(async () => {
-      // Re-read the account each time: credentials may have changed.
-      const fresh = (await gladys.getCalendarAccounts()).find(
-        (a) => a.user.selector === account.user.selector,
-      );
-      if (fresh) {
-        await safeSync(fresh);
-      } else {
-        stopUser(account.user.selector);
+      // Nobody awaits a timer: an error escaping it would stop the container.
+      try {
+        // Re-read the account each time: credentials may have changed.
+        const fresh = (await gladys.getCalendarAccounts()).find(
+          (a) => a.user.selector === account.user.selector,
+        );
+        if (fresh) {
+          await safeSync(fresh);
+        } else {
+          stopUser(account.user.selector);
+        }
+      } catch (err) {
+        // The loop keeps going: the next tick reads the accounts again.
+        log.error?.(`TimeTree accounts unavailable for ${account.user.selector}: ${err.message}`);
       }
     }, config.sync_interval * 1000);
     timer.unref?.();
