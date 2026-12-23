@@ -10,6 +10,11 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- An error of Gladys while reading the calendar accounts (restart, too many requests) no longer stops the integration: the periodic sync keeps going.
+- A TimeTree server that never answers no longer blocks the integration for up to five minutes: every request now gives up after 15 seconds.
+
 ## [1.1.0] - 2026-12-09
 
 ### Added

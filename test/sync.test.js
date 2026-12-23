@@ -77,3 +77,29 @@ test('a failing sync is reported, not thrown', async () => {
   });
   assert.equal(await service.syncAll(), false);
 });
+
+test('a Gladys error in the periodic sync does not escape its timer', async () => {
+  const gladys = createFakeGladys({ calendarAccounts: [{ user, config }] });
+  await gladys.connect();
+  const timers = [];
+  const errors = [];
+  const service = createService(gladys, {
+    createClient: clientFor,
+    log: { info() {}, error: (message) => errors.push(message) },
+    setTimer: (fn) => {
+      timers.push(fn);
+      return {};
+    },
+    clearTimer() {},
+  });
+  await service.syncAll();
+  gladys.getCalendarAccounts = async () => {
+    throw new Error('GET /calendar/account failed (503)');
+  };
+  // Nobody awaits a timer callback: it must settle without rejecting.
+  await timers[0]();
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /503/);
+  assert.equal(service.loopCount(), 1, 'the loop keeps going');
+  service.stopAll();
+});

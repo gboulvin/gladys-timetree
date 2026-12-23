@@ -111,3 +111,16 @@ test('a failed sign-in throws without leaking the password', async () => {
     (err) => err.status === 401 && !err.message.includes('secret-pw'),
   );
 });
+
+test('every TimeTree request carries a deadline', async () => {
+  const { impl, calls } = fakeFetch([
+    { match: '/auth/email/signin', cookies: ['_session_id=abc; Path=/'], body: {} },
+    { match: '/calendars', body: { calendars: [] } },
+  ]);
+  const client = new TimeTreeClient({ email: 'a@b.c', password: 'pw' }, { fetchImpl: impl });
+  await client.calendars();
+  assert.equal(calls.length, 2);
+  for (const call of calls) {
+    assert.ok(call.init.signal instanceof AbortSignal, `${call.url} has no deadline`);
+  }
+});
