@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Security
+
+- Runtime dependency `ws` updated to 8.23.4 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong replies).
+
 ### Fixed
 
 - An error of Gladys while reading the calendar accounts (restart, too many requests) no longer stops the integration: the periodic sync keeps going.
